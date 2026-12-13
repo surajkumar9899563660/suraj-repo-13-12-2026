@@ -34,5 +34,5 @@ Resources:
 
       Tags:
         - Key: Name
-          Value: Myfirstserver1
+          Value: Myfirstserver
 
