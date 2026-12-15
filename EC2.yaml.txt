@@ -25,7 +25,7 @@ Resources:
     Type: AWS::EC2::Instance
     Properties:
       InstanceType: t3.micro
-      KeyName: newkey13-12-2026
+      KeyName: suraj13-12-26
 
       ImageId: ami-03db9d0d2480429f1
 
