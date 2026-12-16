@@ -1,31 +1,61 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Create EC2 instance 
+Description: Create Multi-AZ RDS MySQL 
 
 
 Resources:
 
-  WebSecurityGroup:
+  RDSSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Allow SSH and HTTP access
+      GroupDescription: Enable MySQL access
+      VpcId: vpc-0e75f43beaa82819d
       SecurityGroupIngress:
         - IpProtocol: tcp
-          FromPort: 22
-          ToPort: 22
-          CidrIp: 0.0.0.0/0
+          FromPort: 3306
+          ToPort: 3306
+          CidrIp: 172.31.0.0/16
 
-  EC2Instance:
-    Type: AWS::EC2::Instance
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
     Properties:
-      InstanceType: t3.micro
-      KeyName: suraj13-12-26
+      DBSubnetGroupDescription: Subnet group for RDS
+      SubnetIds:
+        - subnet-subnet-02abf1638f3e42359
+        - subnet-subnet-0c655e8475920a553
 
-      ImageId: ami-03db9d0d2480429f1
+  MyRDSInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: mysql-multiaz-db
+      Engine: mysql
+      EngineVersion: "8.0"
+      DBName: MyfirstDB
+      MasterUsername: admin9899
+      MasterUserPassword: Temp9899
+      DBInstanceClass: t3.micro
+      AllocatedStorage: 30
+      StorageType: gp3
 
-      SecurityGroupIds:
-        - !Ref WebSecurityGroup
+      MultiAZ: true
 
-      Tags:
-        - Key: Name
-          Value: Myfirstnewserver1
+      PubliclyAccessible: false
+      VPCSecurityGroups:
+        - !GetAtt RDSSecurityGroup.GroupId
+
+      DBSubnetGroupName: !Ref DBSubnetGroup
+
+      BackupRetentionPeriod: 7
+      DeletionProtection: true
+      StorageEncrypted: true
+
+Outputs:
+  RDSEndpoint:
+    Description: RDS Endpoint
+    Value: !GetAtt MyRDSInstance.Endpoint.Address
+
+  RDSPort:
+    Description: Database Port
+    Value: !GetAtt MyRDSInstance.Endpoint.Port
+
+
 
