@@ -32,7 +32,7 @@ Resources:
       DBName: MyfirstDB
       MasterUsername: admin9899
       MasterUserPassword: Temp9899
-      DBInstanceClass: t3.micro
+      DBInstanceClass: db.t3.micro
       AllocatedStorage: 30
       StorageType: gp3
 
