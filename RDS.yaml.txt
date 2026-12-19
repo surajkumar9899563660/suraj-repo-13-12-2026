@@ -13,15 +13,15 @@ Resources:
         - IpProtocol: tcp
           FromPort: 3306
           ToPort: 3306
-          CidrIp: 172.31.0.0/16
+          CidrIp: 0.0.0.0/0
 
   DBSubnetGroup:
     Type: AWS::RDS::DBSubnetGroup
     Properties:
       DBSubnetGroupDescription: Subnet group for RDS
       SubnetIds:
-        - subnet-subnet-02abf1638f3e42359
-        - subnet-subnet-0c655e8475920a553
+        - subnet-02abf1638f3e42359
+        - subnet-07a9645ba05d51888
 
   MyRDSInstance:
     Type: AWS::RDS::DBInstance
